@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Payee</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="payeeForm" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="stacked">Payee Name</ion-label>
+      <ion-input formControlName="name" placeholder="Enter payee name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Account Number</ion-label>
+      <ion-input formControlName="accountNumber" placeholder="Enter account number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Category</ion-label>
+      <ion-select formControlName="category">
+        <ion-select-option value="utility">Utility</ion-select-option>
+        <ion-select-option value="credit_card">Credit Card</ion-select-option>
+        <ion-select-option value="loan">Loan</ion-select-option>
+        <ion-select-option value="other">Other</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Nickname (Optional)</ion-label>
+      <ion-input formControlName="nickname" placeholder="Enter nickname"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Bank Name (Optional)</ion-label>
+      <ion-input formControlName="bankName" placeholder="Enter bank name"></ion-input>
+    </ion-item>
+
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="payeeForm.invalid"
+      class="ion-margin-top">
+      Add Payee
+    </ion-button>
+  </form>
+</ion-content>
+

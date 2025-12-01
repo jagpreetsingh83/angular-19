@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="account">{{ account.accountName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="account">
+    <!-- Account Summary -->
+    <ion-card class="account-summary-card">
+      <ion-card-content>
+        <div class="account-header">
+          <div>
+            <p class="account-label">Account Number</p>
+            <h3>{{ account.accountNumber }}</h3>
+          </div>
+          <div class="balance-section">
+            <p class="balance-label">Current Balance</p>
+            <h1 [class]="account.balance >= 0 ? 'amount-positive' : 'amount-negative'">
+              {{ formatCurrency(account.balance) }}
+            </h1>
+            <p *ngIf="account.availableBalance !== undefined" class="available-balance">
+              Available: {{ formatCurrency(account.availableBalance) }}
+            </p>
+          </div>
+        </div>
+        <div *ngIf="account.interestRate" class="interest-rate">
+          <p>Interest Rate: {{ account.interestRate }}%</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <ion-button expand="block" routerLink="/transfers" fill="outline">
+        <ion-icon name="swap-horizontal-outline" slot="start"></ion-icon>
+        Transfer Money
+      </ion-button>
+    </div>
+
+    <!-- Transactions -->
+    <div class="transactions-section">
+      <h3 class="section-title">Transactions</h3>
+      <div *ngIf="loading" class="loading-container">
+        <ion-spinner></ion-spinner>
+      </div>
+      <div *ngIf="!loading && transactions.length === 0" class="empty-state">
+        <p>No transactions found</p>
+      </div>
+      <ion-list *ngIf="!loading && transactions.length > 0">
+        <ion-item *ngFor="let transaction of transactions" [routerLink]="['/transactions', transaction.id]">
+          <ion-icon
+            [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+            [color]="transaction.type === 'credit' ? 'success' : 'dark'"
+            slot="start">
+          </ion-icon>
+          <ion-label>
+            <h3>{{ transaction.description }}</h3>
+            <p>{{ transaction.date | date:'MMM d, y h:mm a' }}</p>
+            <p *ngIf="transaction.category" class="category">{{ transaction.category }}</p>
+          </ion-label>
+          <ion-label slot="end" [class]="transaction.amount >= 0 ? 'amount-positive' : 'amount-negative'">
+            {{ formatCurrency(transaction.amount) }}
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>
+

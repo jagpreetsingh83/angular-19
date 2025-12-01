@@ -1,0 +1,8 @@
+{
+  "name": "banking-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
+

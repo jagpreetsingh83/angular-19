@@ -1,0 +1,119 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Register</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="register-container">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <ion-item>
+        <ion-label position="stacked">First Name</ion-label>
+        <ion-input
+          type="text"
+          formControlName="firstName"
+          placeholder="Enter your first name"
+          required>
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched" class="error-message">
+        <small>First name is required</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Last Name</ion-label>
+        <ion-input
+          type="text"
+          formControlName="lastName"
+          placeholder="Enter your last name"
+          required>
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched" class="error-message">
+        <small>Last name is required</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          required>
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-message">
+        <small>Please enter a valid email</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Phone</ion-label>
+        <ion-input
+          type="tel"
+          formControlName="phone"
+          placeholder="Enter your phone number"
+          required>
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched" class="error-message">
+        <small>Please enter a valid phone number</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          required>
+        </ion-input>
+        <ion-button
+          fill="clear"
+          slot="end"
+          (click)="togglePasswordVisibility()">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-message">
+        <small>Password must be at least 6 characters</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Confirm Password</ion-label>
+        <ion-input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          required>
+        </ion-input>
+        <ion-button
+          fill="clear"
+          slot="end"
+          (click)="toggleConfirmPasswordVisibility()">
+          <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <div *ngIf="registerForm.get('confirmPassword')?.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error-message">
+        <small>Passwords do not match</small>
+      </div>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="registerForm.invalid"
+        class="ion-margin-top">
+        Register
+      </ion-button>
+    </form>
+
+    <div class="auth-links">
+      <ion-button fill="clear" routerLink="/auth/login">
+        Already have an account? Login
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+

@@ -1,0 +1,18 @@
+ion-item {
+  margin-bottom: 16px;
+  --background: white;
+  --color: #000000;
+  --border-radius: 8px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  
+  ion-label {
+    color: #000000;
+  }
+  
+  ion-input, ion-textarea, ion-select {
+    --color: #000000;
+    color: #000000;
+  }
+}
+

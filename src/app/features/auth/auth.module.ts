@@ -1,0 +1,27 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
+import { AuthRoutingModule } from './auth-routing.module';
+import { LoginPage } from './pages/login/login.page';
+import { RegisterPage } from './pages/register/register.page';
+import { ForgotPasswordPage } from './pages/forgot-password/forgot-password.page';
+
+@NgModule({
+  declarations: [
+    LoginPage,
+    RegisterPage,
+    ForgotPasswordPage
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterModule,
+    IonicModule,
+    AuthRoutingModule
+  ]
+})
+export class AuthModule { }
+

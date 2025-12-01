@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-container">
+    <div class="logo-section">
+      <ion-icon name="card" size="large" color="primary"></ion-icon>
+      <h1>Banking App</h1>
+      <p>Secure Banking Made Simple</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          required>
+        </ion-input>
+      </ion-item>
+      <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-message">
+        <small>Please enter a valid email</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          required>
+        </ion-input>
+        <ion-button
+          fill="clear"
+          slot="end"
+          (click)="togglePasswordVisibility()">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-message">
+        <small>Password must be at least 6 characters</small>
+      </div>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="ion-margin-top">
+        Login
+      </ion-button>
+    </form>
+
+    <div class="auth-links">
+      <ion-button fill="clear" routerLink="/auth/forgot-password">
+        Forgot Password?
+      </ion-button>
+      <ion-button fill="clear" routerLink="/auth/register">
+        Don't have an account? Register
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
