@@ -275,14 +275,16 @@ ion-segment {
 
 // Toast styles using Ionic CSS variables
 ion-toast {
-  --color: #ffffff !important;
-  --button-color: #ffffff !important;
+  color: #2a2a2a !important;
+  --color: #2a2a2a !important;
+  --button-color: #2a2a2a !important;
+  --background: #ffffff !important;
 }
 
 ion-toast[color="primary"] {
-  --background: #64b5f6 !important;
-  --color: #ffffff !important;
-  --button-color: #ffffff !important;
+  --color: #2a2a2a !important;
+  --button-color: #2a2a2a !important;
+  --background: #ffffff !important;
 }
 
 ion-toast[color="success"] {
