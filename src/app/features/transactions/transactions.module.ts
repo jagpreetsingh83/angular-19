@@ -8,17 +8,15 @@ import { TransactionDetailPage } from './pages/transaction-detail/transaction-de
 import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
-  declarations: [
-    TransactionsListPage,
-    TransactionDetailPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    TransactionsRoutingModule,
-    SharedModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        TransactionsRoutingModule,
+        SharedModule,
+        TransactionsListPage,
+        TransactionDetailPage
+    ]
 })
 export class TransactionsModule { }
 

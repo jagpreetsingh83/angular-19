@@ -7,16 +7,14 @@ import { DashboardPage } from './pages/dashboard/dashboard.page';
 import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
-  declarations: [
-    DashboardPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    DashboardRoutingModule,
-    SharedModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        DashboardRoutingModule,
+        SharedModule,
+        DashboardPage
+    ]
 })
 export class DashboardModule { }
 
