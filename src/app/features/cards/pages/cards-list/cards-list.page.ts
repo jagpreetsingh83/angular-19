@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CardService, Card } from '@core/services/card.service';
+import { IonicModule } from '@ionic/angular';
+import { NgIf, NgFor, TitleCasePipe, CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-cards-list',
-  standalone: false,
-  templateUrl: './cards-list.page.html',
-  styleUrls: ['./cards-list.page.scss']
+    selector: 'app-cards-list',
+    templateUrl: './cards-list.page.html',
+    styleUrls: ['./cards-list.page.scss'],
+    imports: [IonicModule, NgIf, NgFor, RouterLink, TitleCasePipe, CurrencyPipe]
 })
 export class CardsListPage implements OnInit {
   cards: Card[] = [];
