@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TransactionService, Transaction } from '@core/services/transaction.service';
+import { IonicModule } from '@ionic/angular';
+import { NgIf, TitleCasePipe, DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-transaction-detail',
-  standalone: false,
-  templateUrl: './transaction-detail.page.html',
-  styleUrls: ['./transaction-detail.page.scss']
+    selector: 'app-transaction-detail',
+    templateUrl: './transaction-detail.page.html',
+    styleUrls: ['./transaction-detail.page.scss'],
+    imports: [IonicModule, NgIf, TitleCasePipe, DatePipe]
 })
 export class TransactionDetailPage implements OnInit {
   transaction: Transaction | undefined;
