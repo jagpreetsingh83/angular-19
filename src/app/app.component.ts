@@ -5,6 +5,7 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 
 @Component({
+  standalone: true,
   selector: 'app-root',
   standalone: false,
   template: `
