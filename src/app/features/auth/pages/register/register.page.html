@@ -19,9 +19,11 @@
           required>
         </ion-input>
       </ion-item>
-      <div *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched" class="error-message">
-        <small>First name is required</small>
-      </div>
+      @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
+        <div class="error-message">
+          <small>First name is required</small>
+        </div>
+      }
 
       <ion-item>
         <ion-label position="stacked">Last Name</ion-label>
@@ -32,9 +34,11 @@
           required>
         </ion-input>
       </ion-item>
-      <div *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched" class="error-message">
-        <small>Last name is required</small>
-      </div>
+      @if (registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched) {
+        <div class="error-message">
+          <small>Last name is required</small>
+        </div>
+      }
 
       <ion-item>
         <ion-label position="stacked">Email</ion-label>
@@ -45,9 +49,11 @@
           required>
         </ion-input>
       </ion-item>
-      <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-message">
-        <small>Please enter a valid email</small>
-      </div>
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <div class="error-message">
+          <small>Please enter a valid email</small>
+        </div>
+      }
 
       <ion-item>
         <ion-label position="stacked">Phone</ion-label>
@@ -58,9 +64,11 @@
           required>
         </ion-input>
       </ion-item>
-      <div *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched" class="error-message">
-        <small>Please enter a valid phone number</small>
-      </div>
+      @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+        <div class="error-message">
+          <small>Please enter a valid phone number</small>
+        </div>
+      }
 
       <ion-item>
         <ion-label position="stacked">Password</ion-label>
@@ -77,9 +85,11 @@
           <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
         </ion-button>
       </ion-item>
-      <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-message">
-        <small>Password must be at least 6 characters</small>
-      </div>
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+        <div class="error-message">
+          <small>Password must be at least 6 characters</small>
+        </div>
+      }
 
       <ion-item>
         <ion-label position="stacked">Confirm Password</ion-label>
@@ -96,9 +106,11 @@
           <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
         </ion-button>
       </ion-item>
-      <div *ngIf="registerForm.get('confirmPassword')?.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error-message">
-        <small>Passwords do not match</small>
-      </div>
+      @if (registerForm.get('confirmPassword')?.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+        <div class="error-message">
+          <small>Passwords do not match</small>
+        </div>
+      }
 
       <ion-button
         expand="block"
