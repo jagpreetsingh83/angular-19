@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { PaymentService, Payee } from '@core/services/payment.service';
+import { IonicModule } from '@ionic/angular';
+import { RouterLink } from '@angular/router';
+import { NgIf, NgFor } from '@angular/common';
 
 @Component({
-  selector: 'app-payments-list',
-  standalone: false,
-  templateUrl: './payments-list.page.html',
-  styleUrls: ['./payments-list.page.scss']
+    selector: 'app-payments-list',
+    templateUrl: './payments-list.page.html',
+    styleUrls: ['./payments-list.page.scss'],
+    imports: [IonicModule, RouterLink, NgIf, NgFor]
 })
 export class PaymentsListPage implements OnInit {
   payees: Payee[] = [];

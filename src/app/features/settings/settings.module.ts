@@ -9,19 +9,17 @@ import { SecurityPage } from './pages/security/security.page';
 import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
-  declarations: [
-    SettingsPage,
-    ProfilePage,
-    SecurityPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    IonicModule,
-    SettingsRoutingModule,
-    SharedModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        IonicModule,
+        SettingsRoutingModule,
+        SharedModule,
+        SettingsPage,
+        ProfilePage,
+        SecurityPage
+    ]
 })
 export class SettingsModule { }
 
