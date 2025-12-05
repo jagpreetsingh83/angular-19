@@ -9,19 +9,17 @@ import { RegisterPage } from './pages/register/register.page';
 import { ForgotPasswordPage } from './pages/forgot-password/forgot-password.page';
 
 @NgModule({
-  declarations: [
-    LoginPage,
-    RegisterPage,
-    ForgotPasswordPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule,
-    IonicModule,
-    AuthRoutingModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        RouterModule,
+        IonicModule,
+        AuthRoutingModule,
+        LoginPage,
+        RegisterPage,
+        ForgotPasswordPage
+    ]
 })
 export class AuthModule { }
 
