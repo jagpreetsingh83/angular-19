@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { AccountService, Account } from '@core/services/account.service';
+import { IonicModule } from '@ionic/angular';
+import { NgIf, NgFor, TitleCasePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-accounts-list',
-  standalone: false,
-  templateUrl: './accounts-list.page.html',
-  styleUrls: ['./accounts-list.page.scss']
+    selector: 'app-accounts-list',
+    templateUrl: './accounts-list.page.html',
+    styleUrls: ['./accounts-list.page.scss'],
+    imports: [IonicModule, NgIf, NgFor, RouterLink, TitleCasePipe]
 })
 export class AccountsListPage implements OnInit {
   accounts: Account[] = [];
