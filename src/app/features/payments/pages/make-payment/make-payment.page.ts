@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LoadingController, ToastController, AlertController } from '@ionic/angular';
+import { LoadingController, ToastController, AlertController, IonicModule } from '@ionic/angular';
 import { PaymentService, PaymentRequest, Payee } from '@core/services/payment.service';
 import { AccountService, Account } from '@core/services/account.service';
+import { NgFor } from '@angular/common';
 
 @Component({
-  selector: 'app-make-payment',
-  standalone: false,
-  templateUrl: './make-payment.page.html',
-  styleUrls: ['./make-payment.page.scss']
+    selector: 'app-make-payment',
+    templateUrl: './make-payment.page.html',
+    styleUrls: ['./make-payment.page.scss'],
+    imports: [IonicModule, FormsModule, ReactiveFormsModule, NgFor]
 })
 export class MakePaymentPage implements OnInit {
   paymentForm: FormGroup;
