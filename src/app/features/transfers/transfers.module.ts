@@ -7,17 +7,15 @@ import { TransferPage } from './pages/transfer/transfer.page';
 import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
-  declarations: [
-    TransferPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    IonicModule,
-    TransfersRoutingModule,
-    SharedModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        IonicModule,
+        TransfersRoutingModule,
+        SharedModule,
+        TransferPage
+    ]
 })
 export class TransfersModule { }
 
