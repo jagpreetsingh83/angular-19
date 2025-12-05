@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { LoadingController, ToastController, AlertController } from '@ionic/angular';
+import { LoadingController, ToastController, AlertController, IonicModule } from '@ionic/angular';
 import { TransferService, TransferRequest } from '@core/services/transfer.service';
 import { AccountService, Account } from '@core/services/account.service';
+import { NgFor, NgIf } from '@angular/common';
 
 @Component({
-  selector: 'app-transfer',
-  standalone: false,
-  templateUrl: './transfer.page.html',
-  styleUrls: ['./transfer.page.scss']
+    selector: 'app-transfer',
+    templateUrl: './transfer.page.html',
+    styleUrls: ['./transfer.page.scss'],
+    imports: [IonicModule, FormsModule, ReactiveFormsModule, NgFor, NgIf]
 })
 export class TransferPage implements OnInit {
   transferForm: FormGroup;
