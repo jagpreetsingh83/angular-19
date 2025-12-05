@@ -8,18 +8,16 @@ import { CardDetailPage } from './pages/card-detail/card-detail.page';
 import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
-  declarations: [
-    CardsListPage,
-    CardDetailPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    IonicModule,
-    CardsRoutingModule,
-    SharedModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        IonicModule,
+        CardsRoutingModule,
+        SharedModule,
+        CardsListPage,
+        CardDetailPage
+    ]
 })
 export class CardsModule { }
 
