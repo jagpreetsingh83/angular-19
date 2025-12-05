@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CardService, Card } from '@core/services/card.service';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AlertController, ToastController, IonicModule } from '@ionic/angular';
+import { NgIf, TitleCasePipe, CurrencyPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-card-detail',
-  standalone: false,
-  templateUrl: './card-detail.page.html',
-  styleUrls: ['./card-detail.page.scss']
+    selector: 'app-card-detail',
+    templateUrl: './card-detail.page.html',
+    styleUrls: ['./card-detail.page.scss'],
+    imports: [IonicModule, NgIf, TitleCasePipe, CurrencyPipe]
 })
 export class CardDetailPage implements OnInit {
   card: Card | undefined;
