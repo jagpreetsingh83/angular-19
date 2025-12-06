@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { LoadingController, ToastController } from '@ionic/angular';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { LoadingController, ToastController, IonicModule } from '@ionic/angular';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-forgot-password',
-  standalone: false,
-  templateUrl: './forgot-password.page.html',
-  styleUrls: ['./forgot-password.page.scss']
+    selector: 'app-forgot-password',
+    templateUrl: './forgot-password.page.html',
+    styleUrls: ['./forgot-password.page.scss'],
+    imports: [IonicModule, FormsModule, ReactiveFormsModule, RouterLink]
 })
 export class ForgotPasswordPage implements OnInit {
   forgotPasswordForm: FormGroup;

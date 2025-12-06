@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { LoadingController, ToastController } from '@ionic/angular';
+import { LoadingController, ToastController, IonicModule } from '@ionic/angular';
 import { PaymentService } from '@core/services/payment.service';
 
 @Component({
-  selector: 'app-add-payee',
-  standalone: false,
-  templateUrl: './add-payee.page.html',
-  styleUrls: ['./add-payee.page.scss']
+    selector: 'app-add-payee',
+    templateUrl: './add-payee.page.html',
+    styleUrls: ['./add-payee.page.scss'],
+    imports: [IonicModule, FormsModule, ReactiveFormsModule]
 })
 export class AddPayeePage implements OnInit {
   payeeForm: FormGroup;
