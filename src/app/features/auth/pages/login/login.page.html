@@ -22,9 +22,11 @@
           required>
         </ion-input>
       </ion-item>
-      <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-message">
-        <small>Please enter a valid email</small>
-      </div>
+      @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+        <div class="error-message">
+          <small>Please enter a valid email</small>
+        </div>
+      }
 
       <ion-item>
         <ion-label position="stacked">Password</ion-label>
@@ -41,9 +43,11 @@
           <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
         </ion-button>
       </ion-item>
-      <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-message">
-        <small>Password must be at least 6 characters</small>
-      </div>
+      @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+        <div class="error-message">
+          <small>Password must be at least 6 characters</small>
+        </div>
+      }
 
       <ion-button
         expand="block"
