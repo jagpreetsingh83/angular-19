@@ -6,22 +6,19 @@ import { PaymentsRoutingModule } from './payments-routing.module';
 import { PaymentsListPage } from './pages/payments-list/payments-list.page';
 import { MakePaymentPage } from './pages/make-payment/make-payment.page';
 import { AddPayeePage } from './pages/add-payee/add-payee.page';
-import { SharedModule } from '@shared/shared.module';
+
 
 @NgModule({
-  declarations: [
-    PaymentsListPage,
-    MakePaymentPage,
-    AddPayeePage
-  ],
-  imports: [
+    imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
     PaymentsRoutingModule,
-    SharedModule
-  ]
+    PaymentsListPage,
+    MakePaymentPage,
+    AddPayeePage
+]
 })
 export class PaymentsModule { }
 
