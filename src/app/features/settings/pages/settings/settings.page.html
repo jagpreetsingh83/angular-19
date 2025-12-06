@@ -9,19 +9,21 @@
 
 <ion-content [fullscreen]="true">
   <!-- User Info -->
-  <ion-card *ngIf="user" class="user-card">
-    <ion-card-content>
-      <div class="user-info">
-        <ion-avatar>
-          <ion-icon name="person" size="large"></ion-icon>
-        </ion-avatar>
-        <div class="user-details">
-          <h3>{{ user.firstName }} {{ user.lastName }}</h3>
-          <p>{{ user.email }}</p>
+  @if (user) {
+    <ion-card class="user-card">
+      <ion-card-content>
+        <div class="user-info">
+          <ion-avatar>
+            <ion-icon name="person" size="large"></ion-icon>
+          </ion-avatar>
+          <div class="user-details">
+            <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+            <p>{{ user.email }}</p>
+          </div>
         </div>
-      </div>
-    </ion-card-content>
-  </ion-card>
+      </ion-card-content>
+    </ion-card>
+  }
 
   <!-- Settings Options -->
   <ion-list>
