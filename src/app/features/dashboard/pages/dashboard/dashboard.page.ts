@@ -2,12 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { AccountService, Account } from '@core/services/account.service';
 import { TransactionService, Transaction } from '@core/services/transaction.service';
 import { AuthService } from '@core/services/auth.service';
+import { IonicModule } from '@ionic/angular';
+import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: false,
-  templateUrl: './dashboard.page.html',
-  styleUrls: ['./dashboard.page.scss']
+    selector: 'app-dashboard',
+    templateUrl: './dashboard.page.html',
+    styleUrls: ['./dashboard.page.scss'],
+    imports: [IonicModule, RouterLink, DatePipe]
 })
 export class DashboardPage implements OnInit {
   user: any;
