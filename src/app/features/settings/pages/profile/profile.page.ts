@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '@core/services/auth.service';
-import { ToastController } from '@ionic/angular';
+import { ToastController, IonicModule } from '@ionic/angular';
 
 @Component({
-  selector: 'app-profile',
-  standalone: false,
-  templateUrl: './profile.page.html',
-  styleUrls: ['./profile.page.scss']
+    selector: 'app-profile',
+    templateUrl: './profile.page.html',
+    styleUrls: ['./profile.page.scss'],
+    imports: [IonicModule, FormsModule, ReactiveFormsModule]
 })
 export class ProfilePage implements OnInit {
   profileForm: FormGroup;
