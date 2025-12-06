@@ -8,17 +8,15 @@ import { AccountDetailPage } from './pages/account-detail/account-detail.page';
 import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
-  declarations: [
-    AccountsListPage,
-    AccountDetailPage
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    AccountsRoutingModule,
-    SharedModule
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        IonicModule,
+        AccountsRoutingModule,
+        SharedModule,
+        AccountsListPage,
+        AccountDetailPage
+    ]
 })
 export class AccountsModule { }
 
