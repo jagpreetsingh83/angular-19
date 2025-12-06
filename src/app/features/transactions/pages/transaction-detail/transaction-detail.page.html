@@ -8,66 +8,75 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner></ion-spinner>
-  </div>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  }
 
-  <div *ngIf="!loading && transaction">
-    <!-- Transaction Amount -->
-    <ion-card class="amount-card">
-      <ion-card-content>
-        <div class="amount-section">
-          <ion-icon
-            [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
-            [color]="transaction.type === 'credit' ? 'success' : 'dark'"
-            size="large">
-          </ion-icon>
-          <h1 [class]="transaction.amount >= 0 ? 'amount-positive' : 'amount-negative'">
-            {{ formatCurrency(transaction.amount) }}
-          </h1>
-          <p class="transaction-status" [class]="'status-' + transaction.status">
-            {{ transaction.status | titlecase }}
-          </p>
-        </div>
-      </ion-card-content>
-    </ion-card>
-
-    <!-- Transaction Details -->
-    <ion-card>
-      <ion-card-header>
-        <ion-card-title>Transaction Details</ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <div class="detail-row">
-          <span class="label">Description</span>
-          <span class="value">{{ transaction.description }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Date</span>
-          <span class="value">{{ transaction.date | date:'MMM d, y h:mm a' }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Account</span>
-          <span class="value">{{ transaction.accountNumber }}</span>
-        </div>
-        <div class="detail-row" *ngIf="transaction.category">
-          <span class="label">Category</span>
-          <span class="value">{{ transaction.category }}</span>
-        </div>
-        <div class="detail-row" *ngIf="transaction.merchant">
-          <span class="label">Merchant</span>
-          <span class="value">{{ transaction.merchant }}</span>
-        </div>
-        <div class="detail-row" *ngIf="transaction.reference">
-          <span class="label">Reference</span>
-          <span class="value">{{ transaction.reference }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Type</span>
-          <span class="value">{{ transaction.type | titlecase }}</span>
-        </div>
-      </ion-card-content>
-    </ion-card>
-  </div>
+  @if (!loading && transaction) {
+    <div>
+      <!-- Transaction Amount -->
+      <ion-card class="amount-card">
+        <ion-card-content>
+          <div class="amount-section">
+            <ion-icon
+              [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+              [color]="transaction.type === 'credit' ? 'success' : 'dark'"
+              size="large">
+            </ion-icon>
+            <h1 [class]="transaction.amount >= 0 ? 'amount-positive' : 'amount-negative'">
+              {{ formatCurrency(transaction.amount) }}
+            </h1>
+            <p class="transaction-status" [class]="'status-' + transaction.status">
+              {{ transaction.status | titlecase }}
+            </p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+      <!-- Transaction Details -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Transaction Details</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="detail-row">
+            <span class="label">Description</span>
+            <span class="value">{{ transaction.description }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Date</span>
+            <span class="value">{{ transaction.date | date:'MMM d, y h:mm a' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Account</span>
+            <span class="value">{{ transaction.accountNumber }}</span>
+          </div>
+          @if (transaction.category) {
+            <div class="detail-row">
+              <span class="label">Category</span>
+              <span class="value">{{ transaction.category }}</span>
+            </div>
+          }
+          @if (transaction.merchant) {
+            <div class="detail-row">
+              <span class="label">Merchant</span>
+              <span class="value">{{ transaction.merchant }}</span>
+            </div>
+          }
+          @if (transaction.reference) {
+            <div class="detail-row">
+              <span class="label">Reference</span>
+              <span class="value">{{ transaction.reference }}</span>
+            </div>
+          }
+          <div class="detail-row">
+            <span class="label">Type</span>
+            <span class="value">{{ transaction.type | titlecase }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
 </ion-content>
 

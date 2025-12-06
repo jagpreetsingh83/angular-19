@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AccountService, Account } from '@core/services/account.service';
 import { TransactionService, Transaction } from '@core/services/transaction.service';
+import { IonicModule } from '@ionic/angular';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-account-detail',
-  standalone: false,
-  templateUrl: './account-detail.page.html',
-  styleUrls: ['./account-detail.page.scss']
+    selector: 'app-account-detail',
+    templateUrl: './account-detail.page.html',
+    styleUrls: ['./account-detail.page.scss'],
+    imports: [IonicModule, RouterLink, DatePipe]
 })
 export class AccountDetailPage implements OnInit {
   account: Account | undefined;
