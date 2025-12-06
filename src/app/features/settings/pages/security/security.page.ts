@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ToastController } from '@ionic/angular';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ToastController, IonicModule } from '@ionic/angular';
+import { NgIf } from '@angular/common';
 
 @Component({
-  selector: 'app-security',
-  standalone: false,
-  templateUrl: './security.page.html',
-  styleUrls: ['./security.page.scss']
+    selector: 'app-security',
+    templateUrl: './security.page.html',
+    styleUrls: ['./security.page.scss'],
+    imports: [IonicModule, FormsModule, ReactiveFormsModule, NgIf]
 })
 export class SecurityPage implements OnInit {
   changePasswordForm: FormGroup;
