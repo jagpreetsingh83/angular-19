@@ -1,12 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { TransactionService, Transaction } from '@core/services/transaction.service';
 import { AccountService } from '@core/services/account.service';
+import { IonicModule } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { NgIf, NgFor, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-transactions-list',
-  standalone: false,
-  templateUrl: './transactions-list.page.html',
-  styleUrls: ['./transactions-list.page.scss']
+    selector: 'app-transactions-list',
+    templateUrl: './transactions-list.page.html',
+    styleUrls: ['./transactions-list.page.scss'],
+    imports: [IonicModule, FormsModule, NgIf, NgFor, RouterLink, DatePipe]
 })
 export class TransactionsListPage implements OnInit {
   transactions: Transaction[] = [];
