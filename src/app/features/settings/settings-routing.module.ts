@@ -1,21 +1,21 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SettingsPage } from './pages/settings/settings.page';
-import { ProfilePage } from './pages/profile/profile.page';
-import { SecurityPage } from './pages/security/security.page';
+
+
+
 
 const routes: Routes = [
   {
     path: '',
-    component: SettingsPage
+    loadComponent: () => import('./pages/settings/settings.page').then(m => m.SettingsPage)
   },
   {
     path: 'profile',
-    component: ProfilePage
+    loadComponent: () => import('./pages/profile/profile.page').then(m => m.ProfilePage)
   },
   {
     path: 'security',
-    component: SecurityPage
+    loadComponent: () => import('./pages/security/security.page').then(m => m.SecurityPage)
   }
 ];
 

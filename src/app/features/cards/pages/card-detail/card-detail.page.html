@@ -1,88 +1,94 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Card Details</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner></ion-spinner>
-  </div>
-
-  <div *ngIf="!loading && card">
-    <!-- Card Display -->
-    <ion-card class="card-display">
-      <ion-card-content>
-        <div class="card-info">
-          <h3>{{ card.cardHolderName }}</h3>
-          <p class="card-number">{{ card.cardNumber }}</p>
-          <div class="card-details">
-            <span>Expires {{ card.expiryDate }}</span>
-            <span>{{ card.brand | titlecase }}</span>
-          </div>
-        </div>
-      </ion-card-content>
-    </ion-card>
-
-    <!-- Card Actions -->
-    <div class="card-actions">
-      <ion-button
-        *ngIf="card.status === 'active'"
-        expand="block"
-        fill="outline"
-        color="danger"
-        (click)="blockCard()">
-        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
-        Block Card
-      </ion-button>
-      <ion-button
-        *ngIf="card.status === 'blocked'"
-        expand="block"
-        fill="outline"
-        color="success"
-        (click)="unblockCard()">
-        <ion-icon name="lock-open-outline" slot="start"></ion-icon>
-        Unblock Card
-      </ion-button>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner />
     </div>
+  }
 
-    <!-- Card Information -->
-    <ion-card>
-      <ion-card-header>
-        <ion-card-title>Card Information</ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <div class="detail-row">
-          <span class="label">Status</span>
-          <ion-badge [color]="card.status === 'active' ? 'success' : 'danger'">
-            {{ card.status | titlecase }}
-          </ion-badge>
-        </div>
-        <div class="detail-row">
-          <span class="label">Type</span>
-          <span class="value">{{ card.type | titlecase }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Brand</span>
-          <span class="value">{{ card.brand | titlecase }}</span>
-        </div>
-        <div class="detail-row" *ngIf="card.availableLimit !== undefined">
-          <span class="label">Available Limit</span>
-          <span class="value">{{ card.availableLimit | currency:'USD' }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Daily Limit</span>
-          <span class="value">{{ card.dailyLimit | currency:'USD' }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="label">Monthly Limit</span>
-          <span class="value">{{ card.monthlyLimit | currency:'USD' }}</span>
-        </div>
-      </ion-card-content>
-    </ion-card>
-  </div>
+  @if (!loading && card) {
+    <div>
+      <!-- Card Display -->
+      <ion-card class="card-display">
+        <ion-card-content>
+          <div class="card-info">
+            <h3>{{ card.cardHolderName }}</h3>
+            <p class="card-number">{{ card.cardNumber }}</p>
+            <div class="card-details">
+              <span>Expires {{ card.expiryDate }}</span>
+              <span>{{ card.brand | titlecase }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+      <!-- Card Actions -->
+      <div class="card-actions">
+        @if (card.status === 'active') {
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="danger"
+            (click)="blockCard()">
+            <ion-icon name="lock-closed-outline" slot="start" />
+            Block Card
+          </ion-button>
+        }
+        @if (card.status === 'blocked') {
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="success"
+            (click)="unblockCard()">
+            <ion-icon name="lock-open-outline" slot="start" />
+            Unblock Card
+          </ion-button>
+        }
+      </div>
+      <!-- Card Information -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Card Information</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="detail-row">
+            <span class="label">Status</span>
+            <ion-badge [color]="card.status === 'active' ? 'success' : 'danger'">
+              {{ card.status | titlecase }}
+            </ion-badge>
+          </div>
+          <div class="detail-row">
+            <span class="label">Type</span>
+            <span class="value">{{ card.type | titlecase }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Brand</span>
+            <span class="value">{{ card.brand | titlecase }}</span>
+          </div>
+          @if (card.availableLimit !== undefined) {
+            <div class="detail-row">
+              <span class="label">Available Limit</span>
+              <span class="value">{{ card.availableLimit | currency:'USD' }}</span>
+            </div>
+          }
+          <div class="detail-row">
+            <span class="label">Daily Limit</span>
+            <span class="value">{{ card.dailyLimit | currency:'USD' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Monthly Limit</span>
+            <span class="value">{{ card.monthlyLimit | currency:'USD' }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
 </ion-content>
 
