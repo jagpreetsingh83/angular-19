@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Make Payment</ion-title>
   </ion-toolbar>
@@ -12,38 +12,38 @@
     <ion-item>
       <ion-label position="stacked">Payee</ion-label>
       <ion-select formControlName="payeeId" placeholder="Select payee">
-        <ion-select-option *ngFor="let payee of payees" [value]="payee.id">
-          {{ payee.nickname || payee.name }}
-        </ion-select-option>
+        @for (payee of payees; track payee) {
+          <ion-select-option [value]="payee.id">
+            {{ payee.nickname || payee.name }}
+          </ion-select-option>
+        }
       </ion-select>
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">From Account</ion-label>
       <ion-select formControlName="accountId" placeholder="Select account">
-        <ion-select-option *ngFor="let account of accounts" [value]="account.id">
-          {{ account.accountName }} ({{ account.accountNumber }})
-        </ion-select-option>
+        @for (account of accounts; track account) {
+          <ion-select-option [value]="account.id">
+            {{ account.accountName }} ({{ account.accountNumber }})
+          </ion-select-option>
+        }
       </ion-select>
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Amount</ion-label>
-      <ion-input
-        type="number"
+      <ion-input type="number"
         formControlName="amount"
         placeholder="0.00"
         step="0.01"
-        min="0.01">
-      </ion-input>
+        min="0.01" />
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Description (Optional)</ion-label>
-      <ion-textarea
-        formControlName="description"
-        placeholder="Add a note">
-      </ion-textarea>
+      <ion-textarea formControlName="description"
+        placeholder="Add a note" />
     </ion-item>
 
     <ion-button
