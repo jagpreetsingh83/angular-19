@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>My Accounts</ion-title>
   </ion-toolbar>
@@ -9,12 +9,12 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadAccounts(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
   @if (loading) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner />
     </div>
   }
 
@@ -22,7 +22,7 @@
     <div>
       @if (accounts.length === 0) {
         <div class="empty-state">
-          <ion-icon name="wallet-outline" size="large" color="medium"></ion-icon>
+          <ion-icon name="wallet-outline" size="large" color="medium" />
           <p>No accounts found</p>
         </div>
       }
@@ -31,7 +31,7 @@
           <ion-card-content>
             <div class="account-header">
               <div class="account-info">
-                <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary" size="large"></ion-icon>
+                <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary" size="large" />
                 <div class="account-details">
                   <h3>{{ account.accountName }}</h3>
                   <p class="account-number">{{ account.accountNumber }}</p>
