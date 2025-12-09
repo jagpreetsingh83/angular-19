@@ -7,7 +7,7 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <div class="login-container">
     <div class="logo-section">
-      <ion-icon name="card" size="large" color="primary"></ion-icon>
+      <ion-icon name="card" size="large" color="primary" />
       <h1>Banking App</h1>
       <p>Secure Banking Made Simple</p>
     </div>
@@ -15,12 +15,10 @@
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <ion-item>
         <ion-label position="stacked">Email</ion-label>
-        <ion-input
-          type="email"
+        <ion-input type="email"
           formControlName="email"
           placeholder="Enter your email"
-          required>
-        </ion-input>
+          required />
       </ion-item>
       @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
         <div class="error-message">
@@ -30,17 +28,15 @@
 
       <ion-item>
         <ion-label position="stacked">Password</ion-label>
-        <ion-input
-          [type]="showPassword ? 'text' : 'password'"
+        <ion-input [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
           placeholder="Enter your password"
-          required>
-        </ion-input>
+          required />
         <ion-button
           fill="clear"
           slot="end"
           (click)="togglePasswordVisibility()">
-          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'" />
         </ion-button>
       </ion-item>
       @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {

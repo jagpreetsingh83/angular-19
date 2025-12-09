@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Add Payee</ion-title>
   </ion-toolbar>
@@ -11,12 +11,12 @@
   <form [formGroup]="payeeForm" (ngSubmit)="onSubmit()">
     <ion-item>
       <ion-label position="stacked">Payee Name</ion-label>
-      <ion-input formControlName="name" placeholder="Enter payee name"></ion-input>
+      <ion-input formControlName="name" placeholder="Enter payee name" />
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Account Number</ion-label>
-      <ion-input formControlName="accountNumber" placeholder="Enter account number"></ion-input>
+      <ion-input formControlName="accountNumber" placeholder="Enter account number" />
     </ion-item>
 
     <ion-item>
@@ -31,12 +31,12 @@
 
     <ion-item>
       <ion-label position="stacked">Nickname (Optional)</ion-label>
-      <ion-input formControlName="nickname" placeholder="Enter nickname"></ion-input>
+      <ion-input formControlName="nickname" placeholder="Enter nickname" />
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Bank Name (Optional)</ion-label>
-      <ion-input formControlName="bankName" placeholder="Enter bank name"></ion-input>
+      <ion-input formControlName="bankName" placeholder="Enter bank name" />
     </ion-item>
 
     <ion-button

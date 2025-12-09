@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     @if (account) {
       <ion-title>{{ account.accountName }}</ion-title>
@@ -42,7 +42,7 @@
       <!-- Quick Actions -->
       <div class="quick-actions">
         <ion-button expand="block" routerLink="/transfers" fill="outline">
-          <ion-icon name="swap-horizontal-outline" slot="start"></ion-icon>
+          <ion-icon name="swap-horizontal-outline" slot="start" />
           Transfer Money
         </ion-button>
       </div>
@@ -51,7 +51,7 @@
         <h3 class="section-title">Transactions</h3>
         @if (loading) {
           <div class="loading-container">
-            <ion-spinner></ion-spinner>
+            <ion-spinner />
           </div>
         }
         @if (!loading && transactions.length === 0) {
@@ -63,11 +63,9 @@
           <ion-list>
             @for (transaction of transactions; track transaction) {
               <ion-item [routerLink]="['/transactions', transaction.id]">
-                <ion-icon
-                  [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+                <ion-icon [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
                   [color]="transaction.type === 'credit' ? 'success' : 'dark'"
-                  slot="start">
-                </ion-icon>
+                  slot="start" />
                 <ion-label>
                   <h3>{{ transaction.description }}</h3>
                   <p>{{ transaction.date | date:'MMM d, y h:mm a' }}</p>
