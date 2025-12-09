@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Profile</ion-title>
   </ion-toolbar>
@@ -11,22 +11,22 @@
   <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
     <ion-item>
       <ion-label position="stacked">First Name</ion-label>
-      <ion-input formControlName="firstName" placeholder="Enter first name"></ion-input>
+      <ion-input formControlName="firstName" placeholder="Enter first name" />
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Last Name</ion-label>
-      <ion-input formControlName="lastName" placeholder="Enter last name"></ion-input>
+      <ion-input formControlName="lastName" placeholder="Enter last name" />
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Email</ion-label>
-      <ion-input type="email" formControlName="email" placeholder="Enter email"></ion-input>
+      <ion-input type="email" formControlName="email" placeholder="Enter email" />
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Phone</ion-label>
-      <ion-input type="tel" formControlName="phone" placeholder="Enter phone number"></ion-input>
+      <ion-input type="tel" formControlName="phone" placeholder="Enter phone number" />
     </ion-item>
 
     <ion-button

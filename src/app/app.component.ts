@@ -9,7 +9,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
   standalone: false,
   template: `
     <ion-app>
-      <ion-router-outlet></ion-router-outlet>
+      <ion-router-outlet />
     </ion-app>
   `
 })
