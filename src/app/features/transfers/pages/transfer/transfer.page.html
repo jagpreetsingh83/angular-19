@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>Transfer Money</ion-title>
   </ion-toolbar>
@@ -23,66 +23,70 @@
     <ion-item>
       <ion-label position="stacked">From Account</ion-label>
       <ion-select formControlName="fromAccountId" placeholder="Select account">
-        <ion-select-option *ngFor="let account of accounts" [value]="account.id">
-          {{ account.accountName }} ({{ account.accountNumber }})
-        </ion-select-option>
+        @for (account of accounts; track account) {
+          <ion-select-option [value]="account.id">
+            {{ account.accountName }} ({{ account.accountNumber }})
+          </ion-select-option>
+        }
       </ion-select>
     </ion-item>
 
     <!-- To Account - Internal -->
-    <div *ngIf="transferType === 'internal'">
-      <ion-item>
-        <ion-label position="stacked">To Account</ion-label>
-        <ion-select formControlName="toAccountId" placeholder="Select account">
-          <ion-select-option *ngFor="let account of accounts" [value]="account.id">
-            {{ account.accountName }} ({{ account.accountNumber }})
-          </ion-select-option>
-        </ion-select>
-      </ion-item>
-    </div>
+    @if (transferType === 'internal') {
+      <div>
+        <ion-item>
+          <ion-label position="stacked">To Account</ion-label>
+          <ion-select formControlName="toAccountId" placeholder="Select account">
+            @for (account of accounts; track account) {
+              <ion-select-option [value]="account.id">
+                {{ account.accountName }} ({{ account.accountNumber }})
+              </ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+      </div>
+    }
 
     <!-- To Account - External -->
-    <div *ngIf="transferType === 'external'">
-      <ion-item>
-        <ion-label position="stacked">Account Number</ion-label>
-        <ion-input formControlName="toAccountNumber" placeholder="Enter account number"></ion-input>
-        <ion-button fill="clear" slot="end" (click)="validateAccount()" [disabled]="!transferForm.get('toAccountNumber')?.value">
-          Validate
-        </ion-button>
-      </ion-item>
-      <ion-item>
-        <ion-label position="stacked">Account Name</ion-label>
-        <ion-input formControlName="toAccountName" placeholder="Account holder name"></ion-input>
-      </ion-item>
-      <ion-item>
-        <ion-label position="stacked">Bank Name</ion-label>
-        <ion-input formControlName="toBankName" placeholder="Enter bank name"></ion-input>
-      </ion-item>
-      <ion-item>
-        <ion-label position="stacked">Routing Number</ion-label>
-        <ion-input formControlName="toBankRouting" placeholder="Enter routing number"></ion-input>
-      </ion-item>
-    </div>
+    @if (transferType === 'external') {
+      <div>
+        <ion-item>
+          <ion-label position="stacked">Account Number</ion-label>
+          <ion-input formControlName="toAccountNumber" placeholder="Enter account number" />
+          <ion-button fill="clear" slot="end" (click)="validateAccount()" [disabled]="!transferForm.get('toAccountNumber')?.value">
+            Validate
+          </ion-button>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Account Name</ion-label>
+          <ion-input formControlName="toAccountName" placeholder="Account holder name" />
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Bank Name</ion-label>
+          <ion-input formControlName="toBankName" placeholder="Enter bank name" />
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Routing Number</ion-label>
+          <ion-input formControlName="toBankRouting" placeholder="Enter routing number" />
+        </ion-item>
+      </div>
+    }
 
     <!-- Amount -->
     <ion-item>
       <ion-label position="stacked">Amount</ion-label>
-      <ion-input
-        type="number"
+      <ion-input type="number"
         formControlName="amount"
         placeholder="0.00"
         step="0.01"
-        min="0.01">
-      </ion-input>
+        min="0.01" />
     </ion-item>
 
     <!-- Description -->
     <ion-item>
       <ion-label position="stacked">Description (Optional)</ion-label>
-      <ion-textarea
-        formControlName="description"
-        placeholder="Add a note">
-      </ion-textarea>
+      <ion-textarea formControlName="description"
+        placeholder="Add a note" />
     </ion-item>
 
     <!-- Submit Button -->
