@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { LoginPage } from './pages/login/login.page';
-import { RegisterPage } from './pages/register/register.page';
-import { ForgotPasswordPage } from './pages/forgot-password/forgot-password.page';
+
+
+
 
 const routes: Routes = [
   {
@@ -12,15 +12,15 @@ const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginPage
+    loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage)
   },
   {
     path: 'register',
-    component: RegisterPage
+    loadComponent: () => import('./pages/register/register.page').then(m => m.RegisterPage)
   },
   {
     path: 'forgot-password',
-    component: ForgotPasswordPage
+    loadComponent: () => import('./pages/forgot-password/forgot-password.page').then(m => m.ForgotPasswordPage)
   }
 ];
 
