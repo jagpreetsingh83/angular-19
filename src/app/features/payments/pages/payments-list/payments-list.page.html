@@ -1,12 +1,12 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>Bill Payments</ion-title>
     <ion-buttons slot="end">
       <ion-button routerLink="/payments/add-payee">
-        <ion-icon name="add-outline"></ion-icon>
+        <ion-icon name="add-outline" />
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -14,12 +14,12 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadPayees(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
   @if (loading) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner />
     </div>
   }
 
@@ -27,7 +27,7 @@
     <div>
       @if (payees.length === 0) {
         <div class="empty-state">
-          <ion-icon name="receipt-outline" size="large" color="medium"></ion-icon>
+          <ion-icon name="receipt-outline" size="large" color="medium" />
           <p>No payees found</p>
           <ion-button routerLink="/payments/add-payee" fill="outline">
             Add Payee
@@ -38,20 +38,20 @@
         <ion-list>
           @for (payee of payees; track payee) {
             <ion-item [routerLink]="['/payments/make-payment']" [queryParams]="{payeeId: payee.id}">
-              <ion-icon [name]="getCategoryIcon(payee.category)" color="primary" slot="start"></ion-icon>
+              <ion-icon [name]="getCategoryIcon(payee.category)" color="primary" slot="start" />
               <ion-label>
                 <h3>{{ payee.nickname || payee.name }}</h3>
                 <p>{{ payee.name }}</p>
                 <p class="account-number">{{ payee.accountNumber }}</p>
               </ion-label>
-              <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+              <ion-icon name="chevron-forward-outline" slot="end" />
             </ion-item>
           }
         </ion-list>
       }
       <div class="quick-action">
         <ion-button expand="block" routerLink="/payments/add-payee" fill="outline">
-          <ion-icon name="add-outline" slot="start"></ion-icon>
+          <ion-icon name="add-outline" slot="start" />
           Add New Payee
         </ion-button>
       </div>
