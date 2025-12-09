@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { DashboardPage } from './pages/dashboard/dashboard.page';
+
 
 const routes: Routes = [
   {
     path: '',
-    component: DashboardPage
+    loadComponent: () => import('./pages/dashboard/dashboard.page').then(m => m.DashboardPage)
   }
 ];
 
