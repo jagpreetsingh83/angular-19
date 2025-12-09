@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@core/services/auth.service';
-import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { Router, RouterLink } from '@angular/router';
+import { AlertController, IonicModule } from '@ionic/angular';
 
 @Component({
-  selector: 'app-settings',
-  standalone: false,
-  templateUrl: './settings.page.html',
-  styleUrls: ['./settings.page.scss']
+    selector: 'app-settings',
+    templateUrl: './settings.page.html',
+    styleUrls: ['./settings.page.scss'],
+    imports: [IonicModule, RouterLink]
 })
 export class SettingsPage implements OnInit {
   user: any;
