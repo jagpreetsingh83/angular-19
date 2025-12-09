@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>My Cards</ion-title>
   </ion-toolbar>
@@ -9,45 +9,54 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadCards(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner></ion-spinner>
-  </div>
-
-  <div *ngIf="!loading">
-    <div *ngIf="cards.length === 0" class="empty-state">
-      <ion-icon name="card-outline" size="large" color="medium"></ion-icon>
-      <p>No cards found</p>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner />
     </div>
+  }
 
-    <ion-card *ngFor="let card of cards" [routerLink]="['/cards', card.id]" class="card-item">
-      <ion-card-content>
-        <div class="card-header">
-          <div class="card-info">
-            <h3>{{ card.cardHolderName }}</h3>
-            <p class="card-number">{{ card.cardNumber }}</p>
-            <p class="card-expiry">Expires {{ card.expiryDate }}</p>
-          </div>
-          <div class="card-status">
-            <ion-badge [color]="card.status === 'active' ? 'success' : 'danger'">
-              {{ card.status | titlecase }}
-            </ion-badge>
-          </div>
+  @if (!loading) {
+    <div>
+      @if (cards.length === 0) {
+        <div class="empty-state">
+          <ion-icon name="card-outline" size="large" color="medium" />
+          <p>No cards found</p>
         </div>
-        <div class="card-footer">
-          <div>
-            <p class="label">Type</p>
-            <p class="value">{{ card.type | titlecase }}</p>
-          </div>
-          <div *ngIf="card.availableLimit !== undefined">
-            <p class="label">Available</p>
-            <p class="value">{{ card.availableLimit | currency:'USD' }}</p>
-          </div>
-        </div>
-      </ion-card-content>
-    </ion-card>
-  </div>
+      }
+      @for (card of cards; track card) {
+        <ion-card [routerLink]="['/cards', card.id]" class="card-item">
+          <ion-card-content>
+            <div class="card-header">
+              <div class="card-info">
+                <h3>{{ card.cardHolderName }}</h3>
+                <p class="card-number">{{ card.cardNumber }}</p>
+                <p class="card-expiry">Expires {{ card.expiryDate }}</p>
+              </div>
+              <div class="card-status">
+                <ion-badge [color]="card.status === 'active' ? 'success' : 'danger'">
+                  {{ card.status | titlecase }}
+                </ion-badge>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <p class="label">Type</p>
+                <p class="value">{{ card.type | titlecase }}</p>
+              </div>
+              @if (card.availableLimit !== undefined) {
+                <div>
+                  <p class="label">Available</p>
+                  <p class="value">{{ card.availableLimit | currency:'USD' }}</p>
+                </div>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
 </ion-content>
 
