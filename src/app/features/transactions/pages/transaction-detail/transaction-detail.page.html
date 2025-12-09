@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Transaction Details</ion-title>
   </ion-toolbar>
@@ -10,7 +10,7 @@
 <ion-content [fullscreen]="true">
   @if (loading) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner />
     </div>
   }
 
@@ -20,11 +20,9 @@
       <ion-card class="amount-card">
         <ion-card-content>
           <div class="amount-section">
-            <ion-icon
-              [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+            <ion-icon [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
               [color]="transaction.type === 'credit' ? 'success' : 'dark'"
-              size="large">
-            </ion-icon>
+              size="large" />
             <h1 [class]="transaction.amount >= 0 ? 'amount-positive' : 'amount-negative'">
               {{ formatCurrency(transaction.amount) }}
             </h1>
