@@ -45,3 +45,6 @@ Thumbs.db
 /android
 /ios
 
+
+# Neuron upgrade agent internal state (auto-added)
+.neuron-upgrade/.archives/
