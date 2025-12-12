@@ -12,18 +12,22 @@
     <ion-item>
       <ion-label position="stacked">Payee</ion-label>
       <ion-select formControlName="payeeId" placeholder="Select payee">
-        <ion-select-option *ngFor="let payee of payees" [value]="payee.id">
-          {{ payee.nickname || payee.name }}
-        </ion-select-option>
+        @for (payee of payees; track payee) {
+          <ion-select-option [value]="payee.id">
+            {{ payee.nickname || payee.name }}
+          </ion-select-option>
+        }
       </ion-select>
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">From Account</ion-label>
       <ion-select formControlName="accountId" placeholder="Select account">
-        <ion-select-option *ngFor="let account of accounts" [value]="account.id">
-          {{ account.accountName }} ({{ account.accountNumber }})
-        </ion-select-option>
+        @for (account of accounts; track account) {
+          <ion-select-option [value]="account.id">
+            {{ account.accountName }} ({{ account.accountNumber }})
+          </ion-select-option>
+        }
       </ion-select>
     </ion-item>
 
