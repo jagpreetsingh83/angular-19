@@ -45,9 +45,11 @@
         <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
       </ion-button>
     </ion-item>
-    <div *ngIf="changePasswordForm.get('confirmPassword')?.errors?.['passwordMismatch'] && changePasswordForm.get('confirmPassword')?.touched" class="error-message">
-      <small>Passwords do not match</small>
-    </div>
+    @if (changePasswordForm.get('confirmPassword')?.errors?.['passwordMismatch'] && changePasswordForm.get('confirmPassword')?.touched) {
+      <div class="error-message">
+        <small>Passwords do not match</small>
+      </div>
+    }
 
     <ion-button
       expand="block"
