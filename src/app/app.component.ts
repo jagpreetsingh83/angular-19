@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { Platform } from '@ionic/angular';
+import { Platform, IonicModule } from '@ionic/angular';
 import { App } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 
 @Component({
-  selector: 'app-root',
-  standalone: false,
-  template: `
+    selector: 'app-root',
+    template: `
     <ion-app>
-      <ion-router-outlet></ion-router-outlet>
+      <ion-router-outlet />
     </ion-app>
-  `
+  `,
+    imports: [IonicModule]
 })
 export class AppComponent implements OnInit {
   constructor(private platform: Platform) {}
