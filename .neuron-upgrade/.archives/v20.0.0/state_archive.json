@@ -1,0 +1,1539 @@
+{
+  "version": "20.0.0",
+  "source_version": "19.0.0",
+  "upgrade_log": [
+    {
+      "timestamp": 1766431175.225786,
+      "action": "create_upgrade_branch",
+      "version": "20.0.0",
+      "branch_name": "angular-upgrade-19-0-0-to-21-0-0-20251222191934",
+      "base_branch": "main",
+      "base_branch_ref": "main",
+      "status": "success"
+    },
+    {
+      "timestamp": 1766431175.2258523,
+      "action": "initialize",
+      "version": "20.0.0",
+      "message": "Agent initialized for Angular 19.0.0 -> 21.0.0",
+      "intermediate_versions": [
+        "20.0.0",
+        "21.0.0"
+      ],
+      "branch_name": "angular-upgrade-19-0-0-to-21-0-0-20251222191934",
+      "status": "success"
+    },
+    {
+      "timestamp": 1766431266.710439,
+      "action": "run_dependency_analysis",
+      "version": "20.0.0",
+      "packages_analyzed": 36,
+      "skipped_packages": 2,
+      "status": "success"
+    },
+    {
+      "timestamp": 1766431316.4874825,
+      "action": "generate_current_version_playbook",
+      "version": "20.0.0",
+      "source_version": "19.0.0",
+      "package_upgrade_step_count": 36,
+      "command_count": 2,
+      "deprecation_count": 5,
+      "packages_count": 36,
+      "status": "success"
+    },
+    {
+      "timestamp": 1766431316.5741227,
+      "action": "prepare_package_upgrades",
+      "version": "20.0.0",
+      "node_modules_removed": true,
+      "lock_file_removed": true,
+      "status": "success"
+    },
+    {
+      "timestamp": 1766431327.8034823,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular-devkit/build-angular",
+      "command": "npm install @angular-devkit/build-angular@20.3.13 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431327.988689,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-devkit/build-angular",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431327.9888196,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-devkit/build-angular",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431329.0548542,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular-eslint/builder",
+      "command": "npm install @angular-eslint/builder@20.7.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431329.0549927,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/builder",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431329.0550537,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/builder",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431329.9955792,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular-eslint/eslint-plugin",
+      "command": "npm install @angular-eslint/eslint-plugin@20.7.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431329.9960682,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/eslint-plugin",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431329.9961634,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/eslint-plugin",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431331.000643,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular-eslint/eslint-plugin-template",
+      "command": "npm install @angular-eslint/eslint-plugin-template@20.7.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431331.033244,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/eslint-plugin-template",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431331.03367,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/eslint-plugin-template",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431331.8764906,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular-eslint/schematics",
+      "command": "npm install @angular-eslint/schematics@20.7.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431331.876782,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/schematics",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431331.876875,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/schematics",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431332.790694,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular-eslint/template-parser",
+      "command": "npm install @angular-eslint/template-parser@20.7.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431332.7910798,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/template-parser",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431332.7912714,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular-eslint/template-parser",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431333.638827,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/animations",
+      "command": "npm install @angular/animations@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431333.6979985,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/animations",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431333.6981704,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/animations",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431335.5850773,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/cli",
+      "command": "npm install @angular/cli@20.3.13 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431335.6387184,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/cli",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431335.6390493,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431336.7643023,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/common",
+      "command": "npm install @angular/common@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431336.8323293,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/common",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431336.832708,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/common",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431337.7203212,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/compiler",
+      "command": "npm install @angular/compiler@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431337.785576,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/compiler",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431337.7858438,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/compiler",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431338.7179873,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/compiler-cli",
+      "command": "npm install @angular/compiler-cli@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431338.7790077,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/compiler-cli",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431338.77926,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/compiler-cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431339.700925,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/core",
+      "command": "npm install @angular/core@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431339.8798199,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/core",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431339.8800724,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/core",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431340.8063135,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/forms",
+      "command": "npm install @angular/forms@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431340.8369925,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/forms",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431340.83714,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/forms",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431341.6682475,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/platform-browser",
+      "command": "npm install @angular/platform-browser@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431341.7161272,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/platform-browser",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431341.7163568,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/platform-browser",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431342.5394301,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "command": "npm install @angular/platform-browser-dynamic@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431342.5397391,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431342.539868,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/platform-browser-dynamic",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431343.396507,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@angular/router",
+      "command": "npm install @angular/router@20.3.15 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431343.4671702,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/router",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431343.4674134,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@angular/router",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431344.3095348,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/android",
+      "command": "npm install @capacitor/android@7.4.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431344.3098102,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/android",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431344.309985,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/android",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431345.5553622,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/app",
+      "command": "npm install @capacitor/app@7.1.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431345.5557091,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/app",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431345.5559278,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/app",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431346.365024,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/cli",
+      "command": "npm install @capacitor/cli@7.4.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431346.365458,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/cli",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431346.3660264,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/cli",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431347.1084764,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/core",
+      "command": "npm install @capacitor/core@7.4.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431347.1088722,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/core",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431347.1089973,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/core",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431347.8557565,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/haptics",
+      "command": "npm install @capacitor/haptics@7.0.3 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431347.856,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/haptics",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431347.85625,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/haptics",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431348.5950198,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/ios",
+      "command": "npm install @capacitor/ios@7.4.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431348.5953913,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/ios",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431348.5956306,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/ios",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431349.3207464,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/keyboard",
+      "command": "npm install @capacitor/keyboard@7.0.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431349.3210511,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/keyboard",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431349.3212473,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/keyboard",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431350.0369997,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/splash-screen",
+      "command": "npm install @capacitor/splash-screen@7.0.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431350.0374038,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/splash-screen",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431350.0375485,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/splash-screen",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431350.7558043,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@capacitor/status-bar",
+      "command": "npm install @capacitor/status-bar@7.0.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431350.755998,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/status-bar",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431350.756151,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@capacitor/status-bar",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431351.4639363,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@types/jasmine",
+      "command": "npm install @types/jasmine@5.1.13 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431351.4642427,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@types/jasmine",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431351.4643574,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@types/jasmine",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431352.2268193,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "@types/node",
+      "command": "npm install @types/node@20.19.27 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431352.2708058,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "@types/node",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431352.2711506,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "@types/node",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431353.0251408,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "eslint",
+      "command": "npm install eslint@8.57.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431353.02537,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "eslint",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431353.0254824,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "eslint",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431353.7298744,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "ionicons",
+      "command": "npm install ionicons@8.0.13 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431353.7301598,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "ionicons",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431353.7302396,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "ionicons",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431354.4565985,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "jasmine-core",
+      "command": "npm install jasmine-core@5.13.0 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431354.4568388,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "jasmine-core",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431354.4569478,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "jasmine-core",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431355.2228851,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "karma",
+      "command": "npm install karma@6.4.4 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431355.2231,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "karma",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431355.2233024,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "karma",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431355.933492,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "karma-coverage",
+      "command": "npm install karma-coverage@2.2.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431355.9340923,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "karma-coverage",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431355.934182,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "karma-coverage",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431356.6470287,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "rxjs",
+      "command": "npm install rxjs@7.8.2 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431356.6682544,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "rxjs",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431356.668649,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "rxjs",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431357.3689795,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "tslib",
+      "command": "npm install tslib@2.8.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431357.388947,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "tslib",
+      "fixes_generated": 0,
+      "success": true
+    },
+    {
+      "timestamp": 1766431357.3892283,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "tslib",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431358.0787263,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "typescript",
+      "command": "npm install typescript@5.9.3 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431358.078996,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "typescript",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431358.0790896,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "typescript",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431358.7379346,
+      "action": "execute_package_npm_install",
+      "version": "20.0.0",
+      "package": "zone.js",
+      "command": "npm install zone.js@0.15.1 --force",
+      "success": true,
+      "optional": false
+    },
+    {
+      "timestamp": 1766431358.7382822,
+      "action": "generate_package_fixes",
+      "version": "20.0.0",
+      "package": "zone.js",
+      "fixes_generated": 0,
+      "success": true,
+      "skipped": true,
+      "reason": "no breaking changes"
+    },
+    {
+      "timestamp": 1766431358.7383707,
+      "action": "apply_package_fixes",
+      "version": "20.0.0",
+      "package": "zone.js",
+      "status": "completed"
+    },
+    {
+      "timestamp": 1766431359.3538616,
+      "action": "finalize_package_installs",
+      "version": "20.0.0",
+      "command": "npm install --force",
+      "success": true
+    },
+    {
+      "timestamp": 1766431363.8569894,
+      "action": "check_build_after_packages",
+      "version": "20.0.0",
+      "status": "success",
+      "error_count": 0
+    },
+    {
+      "timestamp": 1766431363.8877957,
+      "action": "git_commit_before_ng_update",
+      "version": "20.0.0",
+      "command": "ng update @angular/cli --from=19 --to=20 --migrate-only"
+    },
+    {
+      "timestamp": 1766431366.7493954,
+      "action": "execute_command",
+      "version": "20.0.0",
+      "command": "ng update @angular/cli --from=19 --to=20 --migrate-only",
+      "success": true,
+      "output": "Using package manager: npm\nCollecting installed dependencies...\nFound 41 dependencies.\n",
+      "error": null
+    },
+    {
+      "timestamp": 1766431370.4149904,
+      "action": "check_build_after_command",
+      "version": "20.0.0",
+      "status": "success",
+      "error_count": 0,
+      "command_index": 0,
+      "command": "ng update @angular/cli --from=19 --to=20 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1766431374.940472,
+      "action": "execute_command",
+      "version": "20.0.0",
+      "command": "ng update @angular/core --from=19 --to=20 --migrate-only",
+      "success": true,
+      "output": "Using package manager: npm\nCollecting installed dependencies...\nFound 41 dependencies.\n** Executing migrations of package '@angular/core' **\n\n\u276f Moves imports of `DOCUMENT` from `@angular/common` to `@angular/core`.\n  Migration completed (No changes made).\n\n\u276f Replaces usages of the deprecated InjectFlags enum.\n  Migration completed (No changes made).\n\n\u276f Replaces usages of the deprecated TestBed.get method with TestBed.inject.\n  Migration completed (No changes made).\n\n\u276f Adds `BootstrapContext` to ",
+      "error": null
+    },
+    {
+      "timestamp": 1766431378.4943755,
+      "action": "check_build_after_command",
+      "version": "20.0.0",
+      "status": "success",
+      "error_count": 0,
+      "command_index": 1,
+      "command": "ng update @angular/core --from=19 --to=20 --migrate-only",
+      "output": null
+    },
+    {
+      "timestamp": 1766431378.4958208,
+      "action": "check_version_completion",
+      "version": "20.0.0",
+      "commands_completed": true,
+      "deprecations_completed": true,
+      "build_status": "success"
+    }
+  ],
+  "applied_fixes": [],
+  "dependency_warnings": [],
+  "analyzed_packages": [
+    {
+      "version": "20.0.0",
+      "source_version": "19.0.0",
+      "packages": [
+        {
+          "name": "@angular-devkit/build-angular",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.13",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular-eslint/builder",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.7.0",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular-eslint/eslint-plugin",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.7.0",
+          "requiredBy": [
+            "root",
+            "@angular-eslint/schematics"
+          ],
+          "dependencyType": [
+            "root",
+            "dependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular-eslint/eslint-plugin-template",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.7.0",
+          "requiredBy": [
+            "root",
+            "@angular-eslint/schematics"
+          ],
+          "dependencyType": [
+            "root",
+            "dependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular-eslint/schematics",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.7.0",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular-eslint/template-parser",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.7.0",
+          "requiredBy": [
+            "root",
+            "@angular-eslint/eslint-plugin-template"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/animations",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root",
+            "@angular/platform-browser"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/cli",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.13",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/common",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root",
+            "@angular/forms",
+            "@angular/platform-browser",
+            "@angular/platform-browser-dynamic",
+            "@angular/router"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/compiler",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root",
+            "@angular/core",
+            "@angular/platform-browser-dynamic",
+            "@angular/compiler-cli"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/compiler-cli",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root",
+            "@angular-devkit/build-angular"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/core",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root",
+            "@angular/animations",
+            "@angular/common",
+            "@angular/forms",
+            "@angular/platform-browser",
+            "@angular/platform-browser-dynamic",
+            "@angular/router",
+            "@angular-devkit/build-angular"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/forms",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/platform-browser",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root",
+            "@angular/forms",
+            "@angular/platform-browser-dynamic",
+            "@angular/router",
+            "@angular-devkit/build-angular"
+          ],
+          "dependencyType": [
+            "root",
+            "peerDependency"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/platform-browser-dynamic",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@angular/router",
+          "currentVersion": "19.0.0",
+          "targetVersion": "20.3.15",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": false,
+          "angularDependent": true
+        },
+        {
+          "name": "@capacitor/android",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.4.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/app",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.1.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/cli",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.4.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/core",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.4.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/haptics",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.0.3",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/ios",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.4.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/keyboard",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.0.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/splash-screen",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.0.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@capacitor/status-bar",
+          "currentVersion": "7.0.0",
+          "targetVersion": "7.0.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@types/jasmine",
+          "currentVersion": "5.1.0",
+          "targetVersion": "5.1.13",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "@types/node",
+          "currentVersion": "20.0.0",
+          "targetVersion": "20.19.27",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "eslint",
+          "currentVersion": "8.57.0",
+          "targetVersion": "8.57.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "ionicons",
+          "currentVersion": "8.0.0",
+          "targetVersion": "8.0.13",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "jasmine-core",
+          "currentVersion": "5.1.0",
+          "targetVersion": "5.13.0",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "karma",
+          "currentVersion": "6.4.0",
+          "targetVersion": "6.4.4",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "karma-coverage",
+          "currentVersion": "2.2.0",
+          "targetVersion": "2.2.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "rxjs",
+          "currentVersion": "7.8.0",
+          "targetVersion": "7.8.2",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "tslib",
+          "currentVersion": "2.3.0",
+          "targetVersion": "2.8.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "typescript",
+          "currentVersion": "5.6.0",
+          "targetVersion": "5.9.3",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        },
+        {
+          "name": "zone.js",
+          "currentVersion": "0.15.0",
+          "targetVersion": "0.15.1",
+          "requiredBy": [
+            "root"
+          ],
+          "dependencyType": [
+            "root"
+          ],
+          "optional": true,
+          "angularDependent": false
+        }
+      ],
+      "total_count": 36
+    }
+  ]
+}
