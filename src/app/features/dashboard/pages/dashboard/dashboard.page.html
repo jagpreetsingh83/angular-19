@@ -10,7 +10,7 @@
     </ion-title>
     <ion-buttons slot="end">
       <ion-button routerLink="/settings">
-        <ion-icon name="settings-outline"></ion-icon>
+        <ion-icon name="settings-outline" />
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -18,12 +18,12 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadDashboardData(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
   @if (loading) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner />
     </div>
   }
 
@@ -35,7 +35,7 @@
           <div class="balance-header">
             <p class="balance-label">Total Balance</p>
             <ion-button fill="clear" size="small">
-              <ion-icon name="eye-outline"></ion-icon>
+              <ion-icon name="eye-outline" />
             </ion-button>
           </div>
           <h1 class="balance-amount">{{ formatCurrency(totalBalance) }}</h1>
@@ -46,19 +46,19 @@
         <h3 class="section-title">Quick Actions</h3>
         <div class="actions-grid">
           <ion-button fill="outline" routerLink="/transfers" class="action-button">
-            <ion-icon name="swap-horizontal-outline"></ion-icon>
+            <ion-icon name="swap-horizontal-outline" />
             <span>Transfer</span>
           </ion-button>
           <ion-button fill="outline" routerLink="/payments" class="action-button">
-            <ion-icon name="receipt-outline"></ion-icon>
+            <ion-icon name="receipt-outline" />
             <span>Pay Bills</span>
           </ion-button>
           <ion-button fill="outline" routerLink="/transactions" class="action-button">
-            <ion-icon name="list-outline"></ion-icon>
+            <ion-icon name="list-outline" />
             <span>Transactions</span>
           </ion-button>
           <ion-button fill="outline" routerLink="/cards" class="action-button">
-            <ion-icon name="card-outline"></ion-icon>
+            <ion-icon name="card-outline" />
             <span>Cards</span>
           </ion-button>
         </div>
@@ -81,7 +81,7 @@
             <ion-card-content>
               <div class="account-header">
                 <div class="account-info">
-                  <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary"></ion-icon>
+                  <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary" />
                   <div>
                     <h4>{{ account.accountName }}</h4>
                     <p class="account-number">{{ account.accountNumber }}</p>
@@ -114,11 +114,9 @@
           <ion-list>
             @for (transaction of recentTransactions; track transaction) {
               <ion-item [routerLink]="['/transactions', transaction.id]">
-                <ion-icon
-                  [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+                <ion-icon [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
                   [color]="transaction.type === 'credit' ? 'success' : 'dark'"
-                  slot="start">
-                </ion-icon>
+                  slot="start" />
                 <ion-label>
                   <h3>{{ transaction.description }}</h3>
                   <p>{{ transaction.date | date:'MMM d, y' }} • {{ transaction.accountNumber }}</p>

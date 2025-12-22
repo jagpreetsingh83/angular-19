@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>My Cards</ion-title>
   </ion-toolbar>
@@ -9,12 +9,12 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadCards(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
   @if (loading) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner />
     </div>
   }
 
@@ -22,7 +22,7 @@
     <div>
       @if (cards.length === 0) {
         <div class="empty-state">
-          <ion-icon name="card-outline" size="large" color="medium"></ion-icon>
+          <ion-icon name="card-outline" size="large" color="medium" />
           <p>No cards found</p>
         </div>
       }

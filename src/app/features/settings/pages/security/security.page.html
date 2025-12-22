@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Security</ion-title>
   </ion-toolbar>
@@ -12,37 +12,31 @@
   <form [formGroup]="changePasswordForm" (ngSubmit)="onSubmit()">
     <ion-item>
       <ion-label position="stacked">Current Password</ion-label>
-      <ion-input
-        [type]="showCurrentPassword ? 'text' : 'password'"
+      <ion-input [type]="showCurrentPassword ? 'text' : 'password'"
         formControlName="currentPassword"
-        placeholder="Enter current password">
-      </ion-input>
+        placeholder="Enter current password" />
       <ion-button fill="clear" slot="end" (click)="showCurrentPassword = !showCurrentPassword">
-        <ion-icon [name]="showCurrentPassword ? 'eye-off' : 'eye'"></ion-icon>
+        <ion-icon [name]="showCurrentPassword ? 'eye-off' : 'eye'" />
       </ion-button>
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">New Password</ion-label>
-      <ion-input
-        [type]="showNewPassword ? 'text' : 'password'"
+      <ion-input [type]="showNewPassword ? 'text' : 'password'"
         formControlName="newPassword"
-        placeholder="Enter new password">
-      </ion-input>
+        placeholder="Enter new password" />
       <ion-button fill="clear" slot="end" (click)="showNewPassword = !showNewPassword">
-        <ion-icon [name]="showNewPassword ? 'eye-off' : 'eye'"></ion-icon>
+        <ion-icon [name]="showNewPassword ? 'eye-off' : 'eye'" />
       </ion-button>
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Confirm New Password</ion-label>
-      <ion-input
-        [type]="showConfirmPassword ? 'text' : 'password'"
+      <ion-input [type]="showConfirmPassword ? 'text' : 'password'"
         formControlName="confirmPassword"
-        placeholder="Confirm new password">
-      </ion-input>
+        placeholder="Confirm new password" />
       <ion-button fill="clear" slot="end" (click)="showConfirmPassword = !showConfirmPassword">
-        <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+        <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'" />
       </ion-button>
     </ion-item>
     @if (changePasswordForm.get('confirmPassword')?.errors?.['passwordMismatch'] && changePasswordForm.get('confirmPassword')?.touched) {
@@ -64,20 +58,20 @@
     <h3 class="section-title">Security Options</h3>
     <ion-list>
       <ion-item>
-        <ion-icon name="finger-print-outline" slot="start"></ion-icon>
+        <ion-icon name="finger-print-outline" slot="start" />
         <ion-label>
           <h3>Biometric Authentication</h3>
           <p>Use fingerprint or face ID</p>
         </ion-label>
-        <ion-toggle slot="end"></ion-toggle>
+        <ion-toggle slot="end" />
       </ion-item>
       <ion-item>
-        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-icon name="lock-closed-outline" slot="start" />
         <ion-label>
           <h3>Two-Factor Authentication</h3>
           <p>Add an extra layer of security</p>
         </ion-label>
-        <ion-toggle slot="end"></ion-toggle>
+        <ion-toggle slot="end" />
       </ion-item>
     </ion-list>
   </div>

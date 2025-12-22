@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>Transactions</ion-title>
   </ion-toolbar>
@@ -9,22 +9,20 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadTransactions(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
   <!-- Search and Filter -->
   <div class="filters-section">
-    <ion-searchbar
-      [(ngModel)]="searchTerm"
+    <ion-searchbar [(ngModel)]="searchTerm"
       (ionInput)="onSearchChange($event)"
       placeholder="Search transactions"
-      debounce="300">
-    </ion-searchbar>
+      debounce="300" />
   </div>
 
   @if (loading) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner />
     </div>
   }
 
@@ -32,7 +30,7 @@
     <div>
       @if (filteredTransactions.length === 0) {
         <div class="empty-state">
-          <ion-icon name="receipt-outline" size="large" color="medium"></ion-icon>
+          <ion-icon name="receipt-outline" size="large" color="medium" />
           <p>No transactions found</p>
         </div>
       }
@@ -41,11 +39,9 @@
           @for (transaction of filteredTransactions; track transaction) {
             <ion-item-group>
               <ion-item [routerLink]="['/transactions', transaction.id]">
-                <ion-icon
-                  [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+                <ion-icon [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
                   [color]="transaction.type === 'credit' ? 'success' : 'dark'"
-                  slot="start">
-                </ion-icon>
+                  slot="start" />
                 <ion-label>
                   <h3>{{ transaction.description }}</h3>
                   <p>{{ transaction.date | date:'MMM d, y' }} • {{ transaction.accountNumber }}</p>

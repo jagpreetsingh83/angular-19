@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button />
     </ion-buttons>
     <ion-title>Register</ion-title>
   </ion-toolbar>
@@ -12,12 +12,10 @@
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       <ion-item>
         <ion-label position="stacked">First Name</ion-label>
-        <ion-input
-          type="text"
+        <ion-input type="text"
           formControlName="firstName"
           placeholder="Enter your first name"
-          required>
-        </ion-input>
+          required />
       </ion-item>
       @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
         <div class="error-message">
@@ -27,12 +25,10 @@
 
       <ion-item>
         <ion-label position="stacked">Last Name</ion-label>
-        <ion-input
-          type="text"
+        <ion-input type="text"
           formControlName="lastName"
           placeholder="Enter your last name"
-          required>
-        </ion-input>
+          required />
       </ion-item>
       @if (registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched) {
         <div class="error-message">
@@ -42,12 +38,10 @@
 
       <ion-item>
         <ion-label position="stacked">Email</ion-label>
-        <ion-input
-          type="email"
+        <ion-input type="email"
           formControlName="email"
           placeholder="Enter your email"
-          required>
-        </ion-input>
+          required />
       </ion-item>
       @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
         <div class="error-message">
@@ -57,12 +51,10 @@
 
       <ion-item>
         <ion-label position="stacked">Phone</ion-label>
-        <ion-input
-          type="tel"
+        <ion-input type="tel"
           formControlName="phone"
           placeholder="Enter your phone number"
-          required>
-        </ion-input>
+          required />
       </ion-item>
       @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
         <div class="error-message">
@@ -72,17 +64,15 @@
 
       <ion-item>
         <ion-label position="stacked">Password</ion-label>
-        <ion-input
-          [type]="showPassword ? 'text' : 'password'"
+        <ion-input [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
           placeholder="Enter your password"
-          required>
-        </ion-input>
+          required />
         <ion-button
           fill="clear"
           slot="end"
           (click)="togglePasswordVisibility()">
-          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'" />
         </ion-button>
       </ion-item>
       @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
@@ -93,17 +83,15 @@
 
       <ion-item>
         <ion-label position="stacked">Confirm Password</ion-label>
-        <ion-input
-          [type]="showConfirmPassword ? 'text' : 'password'"
+        <ion-input [type]="showConfirmPassword ? 'text' : 'password'"
           formControlName="confirmPassword"
           placeholder="Confirm your password"
-          required>
-        </ion-input>
+          required />
         <ion-button
           fill="clear"
           slot="end"
           (click)="toggleConfirmPasswordVisibility()">
-          <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+          <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'" />
         </ion-button>
       </ion-item>
       @if (registerForm.get('confirmPassword')?.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
