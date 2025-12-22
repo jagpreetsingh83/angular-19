@@ -10,7 +10,7 @@
     </ion-title>
     <ion-buttons slot="end">
       <ion-button routerLink="/settings">
-        <ion-icon name="settings-outline"></ion-icon>
+        <ion-icon name="settings-outline" />
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -18,109 +18,118 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadDashboardData(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner></ion-spinner>
-  </div>
-
-  <div *ngIf="!loading">
-    <!-- Total Balance Card -->
-    <ion-card class="balance-card">
-      <ion-card-content>
-        <div class="balance-header">
-          <p class="balance-label">Total Balance</p>
-          <ion-button fill="clear" size="small">
-            <ion-icon name="eye-outline"></ion-icon>
-          </ion-button>
-        </div>
-        <h1 class="balance-amount">{{ formatCurrency(totalBalance) }}</h1>
-      </ion-card-content>
-    </ion-card>
-
-    <!-- Quick Actions -->
-    <div class="quick-actions">
-      <h3 class="section-title">Quick Actions</h3>
-      <div class="actions-grid">
-        <ion-button fill="outline" routerLink="/transfers" class="action-button">
-          <ion-icon name="swap-horizontal-outline"></ion-icon>
-          <span>Transfer</span>
-        </ion-button>
-        <ion-button fill="outline" routerLink="/payments" class="action-button">
-          <ion-icon name="receipt-outline"></ion-icon>
-          <span>Pay Bills</span>
-        </ion-button>
-        <ion-button fill="outline" routerLink="/transactions" class="action-button">
-          <ion-icon name="list-outline"></ion-icon>
-          <span>Transactions</span>
-        </ion-button>
-        <ion-button fill="outline" routerLink="/cards" class="action-button">
-          <ion-icon name="card-outline"></ion-icon>
-          <span>Cards</span>
-        </ion-button>
-      </div>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner />
     </div>
+  }
 
-    <!-- Accounts -->
-    <div class="accounts-section">
-      <div class="section-header">
-        <h3 class="section-title">My Accounts</h3>
-        <ion-button fill="clear" size="small" routerLink="/accounts">
-          View All
-        </ion-button>
-      </div>
-      <div *ngIf="accounts.length === 0" class="empty-state">
-        <p>No accounts found</p>
-      </div>
-      <ion-card *ngFor="let account of accounts" class="account-card" [routerLink]="['/accounts', account.id]">
+  @if (!loading) {
+    <div>
+      <!-- Total Balance Card -->
+      <ion-card class="balance-card">
         <ion-card-content>
-          <div class="account-header">
-            <div class="account-info">
-              <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary"></ion-icon>
-              <div>
-                <h4>{{ account.accountName }}</h4>
-                <p class="account-number">{{ account.accountNumber }}</p>
-              </div>
-            </div>
-            <div class="account-balance">
-              <h3 [class]="account.balance >= 0 ? 'amount-positive' : 'amount-negative'">
-                {{ formatCurrency(account.balance) }}
-              </h3>
-            </div>
+          <div class="balance-header">
+            <p class="balance-label">Total Balance</p>
+            <ion-button fill="clear" size="small">
+              <ion-icon name="eye-outline" />
+            </ion-button>
           </div>
+          <h1 class="balance-amount">{{ formatCurrency(totalBalance) }}</h1>
         </ion-card-content>
       </ion-card>
-    </div>
-
-    <!-- Recent Transactions -->
-    <div class="transactions-section">
-      <div class="section-header">
-        <h3 class="section-title">Recent Transactions</h3>
-        <ion-button fill="clear" size="small" routerLink="/transactions">
-          View All
-        </ion-button>
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h3 class="section-title">Quick Actions</h3>
+        <div class="actions-grid">
+          <ion-button fill="outline" routerLink="/transfers" class="action-button">
+            <ion-icon name="swap-horizontal-outline" />
+            <span>Transfer</span>
+          </ion-button>
+          <ion-button fill="outline" routerLink="/payments" class="action-button">
+            <ion-icon name="receipt-outline" />
+            <span>Pay Bills</span>
+          </ion-button>
+          <ion-button fill="outline" routerLink="/transactions" class="action-button">
+            <ion-icon name="list-outline" />
+            <span>Transactions</span>
+          </ion-button>
+          <ion-button fill="outline" routerLink="/cards" class="action-button">
+            <ion-icon name="card-outline" />
+            <span>Cards</span>
+          </ion-button>
+        </div>
       </div>
-      <div *ngIf="recentTransactions.length === 0" class="empty-state">
-        <p>No recent transactions</p>
+      <!-- Accounts -->
+      <div class="accounts-section">
+        <div class="section-header">
+          <h3 class="section-title">My Accounts</h3>
+          <ion-button fill="clear" size="small" routerLink="/accounts">
+            View All
+          </ion-button>
+        </div>
+        @if (accounts.length === 0) {
+          <div class="empty-state">
+            <p>No accounts found</p>
+          </div>
+        }
+        @for (account of accounts; track account) {
+          <ion-card class="account-card" [routerLink]="['/accounts', account.id]">
+            <ion-card-content>
+              <div class="account-header">
+                <div class="account-info">
+                  <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary" />
+                  <div>
+                    <h4>{{ account.accountName }}</h4>
+                    <p class="account-number">{{ account.accountNumber }}</p>
+                  </div>
+                </div>
+                <div class="account-balance">
+                  <h3 [class]="account.balance >= 0 ? 'amount-positive' : 'amount-negative'">
+                    {{ formatCurrency(account.balance) }}
+                  </h3>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
       </div>
-      <ion-list *ngIf="recentTransactions.length > 0">
-        <ion-item *ngFor="let transaction of recentTransactions" [routerLink]="['/transactions', transaction.id]">
-          <ion-icon
-            [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
-            [color]="transaction.type === 'credit' ? 'success' : 'dark'"
-            slot="start">
-          </ion-icon>
-          <ion-label>
-            <h3>{{ transaction.description }}</h3>
-            <p>{{ transaction.date | date:'MMM d, y' }} • {{ transaction.accountNumber }}</p>
-          </ion-label>
-          <ion-label slot="end" [class]="transaction.amount >= 0 ? 'amount-positive' : 'amount-negative'">
-            {{ formatCurrency(transaction.amount) }}
-          </ion-label>
-        </ion-item>
-      </ion-list>
+      <!-- Recent Transactions -->
+      <div class="transactions-section">
+        <div class="section-header">
+          <h3 class="section-title">Recent Transactions</h3>
+          <ion-button fill="clear" size="small" routerLink="/transactions">
+            View All
+          </ion-button>
+        </div>
+        @if (recentTransactions.length === 0) {
+          <div class="empty-state">
+            <p>No recent transactions</p>
+          </div>
+        }
+        @if (recentTransactions.length > 0) {
+          <ion-list>
+            @for (transaction of recentTransactions; track transaction) {
+              <ion-item [routerLink]="['/transactions', transaction.id]">
+                <ion-icon [name]="transaction.type === 'credit' ? 'arrow-down-circle' : 'arrow-up-circle'"
+                  [color]="transaction.type === 'credit' ? 'success' : 'dark'"
+                  slot="start" />
+                <ion-label>
+                  <h3>{{ transaction.description }}</h3>
+                  <p>{{ transaction.date | date:'MMM d, y' }} • {{ transaction.accountNumber }}</p>
+                </ion-label>
+                <ion-label slot="end" [class]="transaction.amount >= 0 ? 'amount-positive' : 'amount-negative'">
+                  {{ formatCurrency(transaction.amount) }}
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        }
+      </div>
     </div>
-  </div>
+  }
 </ion-content>
 
