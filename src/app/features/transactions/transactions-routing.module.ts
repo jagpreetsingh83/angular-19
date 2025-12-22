@@ -1,16 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { TransactionsListPage } from './pages/transactions-list/transactions-list.page';
-import { TransactionDetailPage } from './pages/transaction-detail/transaction-detail.page';
+
+
 
 const routes: Routes = [
   {
     path: '',
-    component: TransactionsListPage
+    loadComponent: () => import('./pages/transactions-list/transactions-list.page').then(m => m.TransactionsListPage)
   },
   {
     path: ':id',
-    component: TransactionDetailPage
+    loadComponent: () => import('./pages/transaction-detail/transaction-detail.page').then(m => m.TransactionDetailPage)
   }
 ];
 

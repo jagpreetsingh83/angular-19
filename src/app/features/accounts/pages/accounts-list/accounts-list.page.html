@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/dashboard" />
     </ion-buttons>
     <ion-title>My Accounts</ion-title>
   </ion-toolbar>
@@ -9,41 +9,50 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="loadAccounts(); $event.target.complete()">
-    <ion-refresher-content></ion-refresher-content>
+    <ion-refresher-content />
   </ion-refresher>
 
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner></ion-spinner>
-  </div>
-
-  <div *ngIf="!loading">
-    <div *ngIf="accounts.length === 0" class="empty-state">
-      <ion-icon name="wallet-outline" size="large" color="medium"></ion-icon>
-      <p>No accounts found</p>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner />
     </div>
+  }
 
-    <ion-card *ngFor="let account of accounts" [routerLink]="['/accounts', account.id]" class="account-card">
-      <ion-card-content>
-        <div class="account-header">
-          <div class="account-info">
-            <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary" size="large"></ion-icon>
-            <div class="account-details">
-              <h3>{{ account.accountName }}</h3>
-              <p class="account-number">{{ account.accountNumber }}</p>
-              <p class="account-type">{{ account.accountType | titlecase }}</p>
-            </div>
-          </div>
-          <div class="account-balance">
-            <h2 [class]="account.balance >= 0 ? 'amount-positive' : 'amount-negative'">
-              {{ formatCurrency(account.balance) }}
-            </h2>
-            <p *ngIf="account.availableBalance !== undefined" class="available-balance">
-              Available: {{ formatCurrency(account.availableBalance) }}
-            </p>
-          </div>
+  @if (!loading) {
+    <div>
+      @if (accounts.length === 0) {
+        <div class="empty-state">
+          <ion-icon name="wallet-outline" size="large" color="medium" />
+          <p>No accounts found</p>
         </div>
-      </ion-card-content>
-    </ion-card>
-  </div>
+      }
+      @for (account of accounts; track account) {
+        <ion-card [routerLink]="['/accounts', account.id]" class="account-card">
+          <ion-card-content>
+            <div class="account-header">
+              <div class="account-info">
+                <ion-icon [name]="getAccountTypeIcon(account.accountType)" color="primary" size="large" />
+                <div class="account-details">
+                  <h3>{{ account.accountName }}</h3>
+                  <p class="account-number">{{ account.accountNumber }}</p>
+                  <p class="account-type">{{ account.accountType | titlecase }}</p>
+                </div>
+              </div>
+              <div class="account-balance">
+                <h2 [class]="account.balance >= 0 ? 'amount-positive' : 'amount-negative'">
+                  {{ formatCurrency(account.balance) }}
+                </h2>
+                @if (account.availableBalance !== undefined) {
+                  <p class="available-balance">
+                    Available: {{ formatCurrency(account.availableBalance) }}
+                  </p>
+                }
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
 </ion-content>
 
